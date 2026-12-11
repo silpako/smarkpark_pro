@@ -8,7 +8,6 @@ import 'package:smarkpark_pro/custome_widget/complete_popup.dart';
 import 'package:smarkpark_pro/custome_widget/shimmer_tile.dart';
 import 'package:smarkpark_pro/utils/app_colors.dart';
 
-
 class MyBookings extends StatelessWidget {
   const MyBookings({super.key});
 
@@ -18,7 +17,7 @@ class MyBookings extends StatelessWidget {
     controller.fetchAllBookings();
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.white,
       appBar: AppBar(
         title: const Text(
           "My Bookings",
@@ -26,7 +25,7 @@ class MyBookings extends StatelessWidget {
         ),
         backgroundColor: AppColors.primaryColor,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.white),
+          icon: const Icon(Icons.arrow_back_ios, color: AppColors.white),
           onPressed: () => Get.back(),
         ),
         centerTitle: true,
@@ -37,209 +36,215 @@ class MyBookings extends StatelessWidget {
           onRefresh: () async {
             controller.fetchAllBookings();
           },
-          child:
-              controller.getBookingLoading.isTrue
-                  ? const ShimmerWidget()
-                  : controller.bookingList.isEmpty
+          child: controller.getBookingLoading.isTrue
+              ? const ShimmerWidget()
+              : controller.bookingList.isEmpty
                   ? ListView(
-                    // Wrap empty state with ListView so RefreshIndicator works
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    children: const [
-                      SizedBox(height: 80),
-                      Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.local_parking,
-                              size: 60,
-                              color: Colors.grey,
-                            ),
-                            SizedBox(height: 12),
-                            Text(
-                              "No Parkings Found",
-                              style: TextStyle(
-                                fontSize: 18,
-                                color: Colors.grey,
-                                fontWeight: FontWeight.w600,
+                      // Wrap empty state with ListView so RefreshIndicator works
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      children: const [
+                        SizedBox(height: 80),
+                        Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.local_parking,
+                                size: 60,
+                                color: AppColors.grey,
                               ),
-                            ),
-                            SizedBox(height: 4),
-                            Text(
-                              "Click the + button to add a new parking slot.",
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: Colors.grey,
+                              SizedBox(height: 12),
+                              Text(
+                                "No Parkings Found",
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  color: AppColors.grey,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
-                            ),
-                          ],
+                              SizedBox(height: 4),
+                              Text(
+                                "Click the + button to add a new parking slot.",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Colors.grey,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
-                  )
+                      ],
+                    )
                   : ListView.separated(
-                    padding: const EdgeInsets.all(16),
-                    itemCount: controller.bookingList.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 16),
-                    itemBuilder: (context, index) {
-                      final booking = controller.bookingList[index];
+                      padding: const EdgeInsets.all(16),
+                      itemCount: controller.bookingList.length,
+                      separatorBuilder: (_, __) => const SizedBox(height: 16),
+                      itemBuilder: (context, index) {
+                        final booking = controller.bookingList[index];
 
-                      return Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
-                          boxShadow: [
-                            BoxShadow(
-                              blurRadius: 4,
-                              spreadRadius: 2,
-                              offset: const Offset(0, 2),
-                              color: AppColors.primaryColor.withOpacity(0.2),
-                            ),
-                          ],
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // 🅿️ Parking Name & Status
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    booking['parkingName'] ?? '',
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 18,
+                        return Container(
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: AppColors.white,
+                            borderRadius: BorderRadius.circular(16),
+                            boxShadow: [
+                              BoxShadow(
+                                blurRadius: 4,
+                                spreadRadius: 2,
+                                offset: const Offset(0, 2),
+                                color: AppColors.primaryColor.withOpacity(0.2),
+                              ),
+                            ],
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // 🅿️ Parking Name & Status
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      (booking['parkingName'] ?? '')
+                                          .toString()
+                                          .split(' ')
+                                          .map((word) => word.isEmpty
+                                              ? ''
+                                              : '${word[0].toUpperCase()}${word.substring(1).toLowerCase()}')
+                                          .join(' '),
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 18,
+                                      ),
                                     ),
                                   ),
-                                ),
-                                _buildStatusChip(booking['status'] ?? ''),
-                              ],
-                            ),
-                            const SizedBox(height: 12),
-
-                            // 📅 Booking Info Rows
-                            _buildInfoRow(
-                              Icons.calendar_today,
-                              "Date",
-                              DateFormat('dd MMM yyyy').format(
-                                (booking['bookingDate'] as Timestamp).toDate(),
+                                  _buildStatusChip(booking['status'] ?? ''),
+                                ],
                               ),
-                            ),
-                            const SizedBox(height: 8),
-                            _buildInfoRow(
-                              Icons.access_time,
-                              "Slot",
-                              booking['slotTime'] ?? '',
-                            ),
-                            const SizedBox(height: 8),
-                            _buildInfoRow(
-                              Icons.directions_car,
-                              "Vehicle",
-                              booking['vehicleNumber'] ?? '',
-                            ),
-                            const SizedBox(height: 8),
-                            _buildInfoRow(
-                              Icons.currency_rupee,
-                              "Amount",
-                              "${booking['totalAmount']}",
-                            ),
-                            const SizedBox(height: 16),
+                              const SizedBox(height: 12),
 
-                            // ✅ Button Row (only if active)
-                            if (booking['status'] == 'active') ...[
-                              Obx(() {
-                                return Row(
-                                  children: [
-                                    // Cancel Button
-                                    Expanded(
-                                      child: ElevatedButton(
-                                        style: ElevatedButton.styleFrom(
-                                          backgroundColor: Colors.red,
-                                          padding: const EdgeInsets.symmetric(
-                                            vertical: 12,
-                                          ),
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(
-                                              8,
+                              // 📅 Booking Info Rows
+                              _buildInfoRow(
+                                Icons.calendar_today,
+                                "Date",
+                                DateFormat('dd MMM yyyy').format(
+                                  (booking['bookingDate'] as Timestamp)
+                                      .toDate(),
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              _buildInfoRow(
+                                Icons.access_time,
+                                "Slot",
+                                booking['slotTime'] ?? '',
+                              ),
+                              const SizedBox(height: 8),
+                              _buildInfoRow(
+                                Icons.directions_car,
+                                "Vehicle",
+                                booking['vehicleNumber'] ?? '',
+                              ),
+                              const SizedBox(height: 8),
+                              _buildInfoRow(
+                                Icons.currency_rupee,
+                                "Amount",
+                                "${booking['totalAmount']}",
+                              ),
+                              const SizedBox(height: 16),
+
+                              // ✅ Button Row (only if active)
+                              if (booking['status'] == 'active') ...[
+                                Obx(() {
+                                  return Row(
+                                    children: [
+                                      // Cancel Button
+                                      Expanded(
+                                        child: ElevatedButton(
+                                          style: ElevatedButton.styleFrom(
+                                            backgroundColor: AppColors.darkred,
+                                            padding: const EdgeInsets.symmetric(
+                                              vertical: 12,
+                                            ),
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                8,
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                        onPressed:
-                                            controller
-                                                    .cancelBookingLoading
-                                                    .value
-                                                ? null
-                                                : () {
+                                          onPressed: controller
+                                                  .cancelBookingLoading.value
+                                              ? null
+                                              : () {
                                                   showCancelConfirmationDialog(
                                                     context,
                                                     booking['id'],
                                                   );
                                                 },
-                                        child:
-                                            controller
-                                                    .cancelBookingLoading
-                                                    .value
-                                                ? const SizedBox(
+                                          child: controller
+                                                  .cancelBookingLoading.value
+                                              ? const SizedBox(
                                                   width: 20,
                                                   height: 20,
                                                   child:
                                                       CircularProgressIndicator(
-                                                        color: Colors.white,
-                                                        strokeWidth: 2,
-                                                      ),
+                                                    color: AppColors.white,
+                                                    strokeWidth: 2,
+                                                  ),
                                                 )
-                                                : const Text(
+                                              : const Text(
                                                   "Cancel",
                                                   style: TextStyle(
                                                     color: AppColors.white,
                                                     fontWeight: FontWeight.bold,
                                                   ),
                                                 ),
+                                        ),
                                       ),
-                                    ),
-                                    const SizedBox(width: 12),
+                                      const SizedBox(width: 12),
 
-                                    // Complete Button
-                                    Expanded(
-                                      child: ElevatedButton(
-                                        style: ElevatedButton.styleFrom(
-                                          backgroundColor: Colors.green,
-                                          padding: const EdgeInsets.symmetric(
-                                            vertical: 12,
+                                      // Complete Button
+                                      Expanded(
+                                        child: ElevatedButton(
+                                          style: ElevatedButton.styleFrom(
+                                            backgroundColor:
+                                                AppColors.darkgreen,
+                                            padding: const EdgeInsets.symmetric(
+                                              vertical: 12,
+                                            ),
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                8,
+                                              ),
+                                            ),
                                           ),
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(
-                                              8,
+                                          onPressed: () {
+                                            showCompleteConfirmationDialog(
+                                              context,
+                                              booking['id'],
+                                            );
+                                          },
+                                          child: const Text(
+                                            "Complete",
+                                            style: TextStyle(
+                                              color: AppColors.white,
+                                              fontWeight: FontWeight.bold,
                                             ),
                                           ),
                                         ),
-                                        onPressed: () {
-                                          showCompleteConfirmationDialog(
-                                            context,
-                                            booking['id'],
-                                          );
-                                        },
-                                        child: const Text(
-                                          "Complete",
-                                          style: TextStyle(
-                                            color: AppColors.white,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
                                       ),
-                                    ),
-                                  ],
-                                );
-                              }),
+                                    ],
+                                  );
+                                }),
+                              ],
                             ],
-                          ],
-                        ),
-                      );
-                    },
-                  ),
+                          ),
+                        );
+                      },
+                    ),
         );
       }),
     );
@@ -251,24 +256,28 @@ class MyBookings extends StatelessWidget {
 
     switch (status.toLowerCase()) {
       case 'active':
-        color = Colors.blue;
+        color = AppColors.orange;
         label = "Active";
         break;
       case 'completed':
-        color = Colors.green;
+        color = AppColors.darkgreen;
         label = "Completed";
         break;
       case 'cancelled':
-        color = Colors.red;
+        color = AppColors.darkred;
         label = "Cancelled";
         break;
       default:
-        color = Colors.grey;
+        color = AppColors.grey;
         label = "Unknown";
     }
 
     return Chip(
       backgroundColor: color.withOpacity(0.1),
+      side: const BorderSide(
+        color: AppColors.primaryColor,
+        width: 1.2,
+      ),
       label: Text(
         label,
         style: TextStyle(color: color, fontWeight: FontWeight.w600),
@@ -281,7 +290,9 @@ class MyBookings extends StatelessWidget {
       children: [
         Icon(icon, size: 20, color: Colors.grey.shade700),
         const SizedBox(width: 8),
-        Text("$label: ", style: const TextStyle(fontWeight: FontWeight.w500)),
+        Text("$label: ",
+            style: const TextStyle(
+                fontWeight: FontWeight.w500, color: AppColors.black)),
         Expanded(
           child: Text(
             value,

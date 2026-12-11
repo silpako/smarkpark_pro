@@ -6,7 +6,6 @@ import 'package:smarkpark_pro/controller/booking_controller.dart';
 import 'package:smarkpark_pro/custome_widget/shimmer_tile.dart';
 import 'package:smarkpark_pro/utils/app_colors.dart';
 
-
 class Completed extends StatelessWidget {
   const Completed({super.key});
 
@@ -16,7 +15,7 @@ class Completed extends StatelessWidget {
     controller.fetchCompletedBookings();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFEFF2F5), // Softer background
+      backgroundColor: AppColors.white, // Softer background
       appBar: AppBar(
         title: const Text(
           "Completed Bookings",
@@ -24,7 +23,7 @@ class Completed extends StatelessWidget {
         ),
         backgroundColor: AppColors.primaryColor,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.white),
+          icon: const Icon(Icons.arrow_back_ios, color: AppColors.white),
           onPressed: () => Get.back(),
         ),
         centerTitle: true,
@@ -45,7 +44,7 @@ class Completed extends StatelessWidget {
                 Center(
                   child: Text(
                     'No completed bookings yet.',
-                    style: TextStyle(fontSize: 16, color: Colors.grey),
+                    style: TextStyle(fontSize: 16, color: AppColors.grey),
                   ),
                 ),
               ],
@@ -67,11 +66,15 @@ class Completed extends StatelessWidget {
                 return Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFDFDFD),
+                    color: AppColors.white,
                     borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: AppColors.primaryColor,
+                      width: 1.2,
+                    ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.03),
+                        color: AppColors.black.withOpacity(0.03),
                         blurRadius: 6,
                         offset: const Offset(0, 3),
                       ),
@@ -80,20 +83,6 @@ class Completed extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Circle Icon
-                      Container(
-                        decoration: BoxDecoration(
-                          color: AppColors.primaryColor.withOpacity(0.1),
-                          shape: BoxShape.circle,
-                        ),
-                        padding: const EdgeInsets.all(10),
-                        child: const Icon(
-                          Icons.check_circle_outline,
-                          color: AppColors.primaryColor,
-                          size: 24,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
                       // Booking Info
                       Expanded(
                         child: Column(
@@ -109,15 +98,21 @@ class Completed extends StatelessWidget {
                             const SizedBox(height: 6),
                             Text(
                               "📅 ${DateFormat('dd MMM yyyy').format((booking['bookingDate'] as Timestamp).toDate())}",
-                              style: TextStyle(color: Colors.grey[700]),
+                              style: TextStyle(
+                                  color: AppColors.grey[700],
+                                  fontWeight: FontWeight.w500),
                             ),
                             Text(
                               "⏰ ${booking['slotTime'] ?? ''}",
-                              style: TextStyle(color: Colors.grey[700]),
+                              style: TextStyle(
+                                  color: AppColors.grey[700],
+                                  fontWeight: FontWeight.w500),
                             ),
                             Text(
                               "🚘 ${booking['vehicleNumber'] ?? ''}",
-                              style: TextStyle(color: Colors.grey[700]),
+                              style: TextStyle(
+                                  color: AppColors.grey[700],
+                                  fontWeight: FontWeight.w500),
                             ),
                           ],
                         ),
@@ -129,13 +124,13 @@ class Completed extends StatelessWidget {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.green.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
+                            color: AppColors.green.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(color: AppColors.darkgreen)),
                         child: const Text(
                           "Completed",
                           style: TextStyle(
-                            color: Colors.green,
+                            color: AppColors.darkgreen,
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
                           ),
