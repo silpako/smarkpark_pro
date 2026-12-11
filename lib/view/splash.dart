@@ -4,7 +4,6 @@ import 'package:smarkpark_pro/controller/splash_controller.dart';
 import 'package:smarkpark_pro/utils/app_assets.dart';
 import 'package:smarkpark_pro/utils/app_colors.dart';
 
-
 class SplashScreen extends GetView<SplashController> {
   const SplashScreen({super.key});
 
@@ -41,7 +40,7 @@ class SplashContent extends StatelessWidget {
         Image.asset(AppAssets.splashScreenImg, height: 200),
         const SizedBox(height: 32),
         const Text(
-          "ParkNet Pro",
+          "Smart Parking ",
           style: TextStyle(
             color: AppColors.primaryColor,
             fontSize: 36,

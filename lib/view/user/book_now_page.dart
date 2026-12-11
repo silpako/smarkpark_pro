@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-
 import 'package:smarkpark_pro/controller/booking_controller.dart';
 import 'package:smarkpark_pro/utils/app_assets.dart';
 import 'package:smarkpark_pro/utils/app_colors.dart';
@@ -9,12 +8,14 @@ import 'package:smarkpark_pro/utils/app_colors.dart';
 class BookNowPage extends StatefulWidget {
   final String parkingId;
   final String parkingName;
+  final String description;
   final double amount;
   final String location;
   const BookNowPage({
     super.key,
     required this.parkingId,
     required this.parkingName,
+    required this.description,
     required this.amount,
     required this.location,
   });
@@ -44,7 +45,7 @@ class _BookNowPageState extends State<BookNowPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.lightPurple,
+      backgroundColor: AppColors.white,
       appBar: AppBar(
         backgroundColor: AppColors.primaryColor,
         elevation: 4,
@@ -53,7 +54,7 @@ class _BookNowPageState extends State<BookNowPage> {
         ),
         leading: GestureDetector(
           onTap: () => Get.back(),
-          child: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+          child: const Icon(Icons.arrow_back_ios, color: AppColors.white),
         ),
         title: const Text(
           "Book Now",
@@ -96,17 +97,30 @@ class _BookNowPageState extends State<BookNowPage> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: AppColors.white,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      widget.parkingName,
+                      widget.parkingName
+                          .split(' ')
+                          .map((word) => word.isEmpty
+                              ? ''
+                              : '${word[0].toUpperCase()}${word.substring(1).toLowerCase()}')
+                          .join(' '),
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      widget.description.isEmpty
+                          ? ''
+                          : '${widget.description[0].toUpperCase()}${widget.description.substring(1).toLowerCase()}',
+                      style: const TextStyle(
+                        fontSize: 14,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -127,7 +141,7 @@ class _BookNowPageState extends State<BookNowPage> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: AppColors.white,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(
@@ -152,7 +166,7 @@ class _BookNowPageState extends State<BookNowPage> {
                             vertical: 14,
                           ),
                           decoration: BoxDecoration(
-                            border: Border.all(color: Colors.grey.shade400),
+                            border: Border.all(color: AppColors.primaryColor),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Row(

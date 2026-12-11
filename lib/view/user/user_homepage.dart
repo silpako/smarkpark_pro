@@ -11,7 +11,6 @@ import 'package:smarkpark_pro/view/user/single_card.dart';
 
 import '../../custome_widget/shimmer_tile.dart';
 
-
 class UserHomepage extends StatefulWidget {
   const UserHomepage({super.key});
 
@@ -63,7 +62,6 @@ class _UserHomepageState extends State<UserHomepage> {
                 ),
               ),
             ),
-
             InkWell(
               onTap: () {
                 showLogoutDialog(context);
@@ -91,7 +89,7 @@ class _UserHomepageState extends State<UserHomepage> {
 
             // 🚗 Booking Buttons Row
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.05),
+              padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.04),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -102,15 +100,16 @@ class _UserHomepageState extends State<UserHomepage> {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        padding: const EdgeInsets.symmetric(vertical: 10),
                       ),
-                      icon: const Icon(Icons.receipt_long, color: Colors.white),
+                      icon:
+                          const Icon(Icons.book_online, color: AppColors.white),
                       label: const Text(
                         "My Booking",
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
-                          color: Colors.white,
+                          color: AppColors.white,
                         ),
                       ),
                       onPressed: () {
@@ -122,22 +121,22 @@ class _UserHomepageState extends State<UserHomepage> {
                   Expanded(
                     child: ElevatedButton.icon(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.redAccent,
+                        backgroundColor: AppColors.darkred,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        padding: const EdgeInsets.symmetric(vertical: 10),
                       ),
                       icon: const Icon(
                         Icons.cancel_outlined,
-                        color: Colors.white,
+                        color: AppColors.white,
                       ),
                       label: const Text(
                         "Cancelled",
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
-                          color: Colors.white,
+                          color: AppColors.white,
                         ),
                       ),
                       onPressed: () {
@@ -149,19 +148,20 @@ class _UserHomepageState extends State<UserHomepage> {
                   Expanded(
                     child: ElevatedButton.icon(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.green,
+                        backgroundColor: AppColors.darkgreen,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        padding: const EdgeInsets.symmetric(vertical: 10),
                       ),
-                      icon: const Icon(Icons.check_circle, color: Colors.white),
+                      icon: const Icon(Icons.check_circle,
+                          color: AppColors.white),
                       label: const Text(
                         "Completed",
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
-                          color: Colors.white,
+                          color: AppColors.white,
                         ),
                       ),
                       onPressed: () {
@@ -173,7 +173,7 @@ class _UserHomepageState extends State<UserHomepage> {
               ),
             ),
 
-            SizedBox(height: screenHeight * 0.015),
+            SizedBox(height: screenHeight * 0.010),
 
             // 🅿️ Parking List
             Obx(() {
@@ -186,7 +186,7 @@ class _UserHomepageState extends State<UserHomepage> {
                     "No Parkings Found",
                     style: TextStyle(
                       fontSize: 18,
-                      color: Colors.grey,
+                      color: AppColors.grey,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -201,13 +201,12 @@ class _UserHomepageState extends State<UserHomepage> {
                     height: MediaQuery.of(context).size.height * 0.7,
                     child: ListView.separated(
                       padding: const EdgeInsets.only(bottom: 25),
-                      itemBuilder:
-                          (context, index) => Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 10),
-                            child: SingleCard(index: index),
-                          ),
-                      separatorBuilder:
-                          (context, index) => const SizedBox(height: 10),
+                      itemBuilder: (context, index) => Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        child: SingleCard(index: index),
+                      ),
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: 10),
                       itemCount: controller.parkingList.length,
                     ),
                   ),

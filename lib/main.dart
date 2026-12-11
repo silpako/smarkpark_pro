@@ -13,7 +13,7 @@ import 'package:smarkpark_pro/view/splash.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
-    options: FirebaseOptions(
+    options: const FirebaseOptions(
       apiKey: "AIzaSyBuVo_VviNdd9l07vV8Hm5TgTvshlz-C-M",
       appId: "1:222670100529:android:d115f8a8c15de74baddd10",
       messagingSenderId: "222670100529",
